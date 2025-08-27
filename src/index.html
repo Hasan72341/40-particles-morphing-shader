@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Particles Morphing</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <canvas class="webgl"></canvas>
+    
+
+    <!-- start/info overlay shown until user interacts -->
+    <div id="startInfo" class="start-info" role="dialog" aria-label="Introduction">
+        <div class="start-info__inner">
+            <h1 class="start-info__title">40 Particles Morphing</h1>
+            <p class="start-info__desc">An experimental particle morphing shader. Scroll to morph between shapes. Click or scroll to begin.</p>
+            <button id="startButton" class="start-info__btn">Start</button>
+        </div>
+    </div>
+
+    <!-- main content: example sections so the page can scroll -->
+    <main class="content">
+        <section class="section section--hero">
+            <div class="container">
+                <h2>Hero</h2>
+                <p>This demo places the WebGL canvas in the background and overlays content on top. Use the scrollbar to drive the particle progress.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>About</h2>
+                <p>Scrolling moves a normalized value from 0 to 1 that is passed into the shader as <code>uProgress</code>. The progress bar at the top reflects the same value.</p>
+            </div>
+        </section>
+
+        <section class="section section--alt">
+            <div class="container">
+                <h2>Details</h2>
+                <p>Replace these paragraphs with real content. The page is intentionally long so you can test the morphing effect across scroll.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Footer</h2>
+                <p>That's it — the canvas remains fixed in the background.</p>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

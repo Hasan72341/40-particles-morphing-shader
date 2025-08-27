@@ -1,0 +1,107 @@
+*
+{
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body
+{
+    /* allow page to scroll so we can drive uProgress */
+    overflow: auto;
+}
+
+.webgl
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    outline: none;
+}
+
+/* Make the canvas cover the full viewport on mobile and desktop */
+.webgl{
+    width: 100vw;
+    height: 100vh;
+    display: block; /* avoid inline element whitespace */
+    touch-action: none; /* allow WebGL / controls to handle touch gestures */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* progress UI removed */
+
+/* spacer content to enable scrolling */
+.content{
+    position: relative;
+    z-index: 30; /* above canvas */
+}
+.spacer{
+    height: 400vh; /* tall page so scroll produces a 0..1 progress */
+}
+
+/* content layout and overlay */
+.section{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    padding: 60px 20px;
+}
+.section--hero{
+    background: transparent;
+}
+.section--alt{
+    background: rgba(0,0,0,0.15);
+}
+.container{
+    max-width: 900px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+}
+
+/* Start/info overlay */
+.start-info{
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(10,10,12,0.65), rgba(10,10,12,0.75));
+    z-index: 50;
+}
+.start-info__inner{
+    max-width: 640px;
+    padding: 28px 36px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+.start-info__title{
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+.start-info__desc{
+    margin-bottom: 16px;
+    color: #e7e7e7;
+}
+.start-info__btn{
+    appearance: none;
+    background: linear-gradient(90deg,#9b59b6,#3498db);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ensure canvas stays visually behind overlays */
+.webgl{
+    z-index: 10;
+}
+
